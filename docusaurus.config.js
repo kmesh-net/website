@@ -164,21 +164,25 @@ const config = {
             href: "https://github.com/kmesh-net/kmesh",
             position: "right",
             className: "header-github-link header-icon",
+            "aria-label": "Kmesh on GitHub",
           },
           {
             href: "https://x.com/Kmesh_net",
             position: "right",
             className: "header-x-link header-icon",
+            "aria-label": "Kmesh on X",
           },
           {
             href: "https://www.youtube.com/@Kmesh-traffic",
             position: "right",
             className: "header-youtube-link header-icon",
+            "aria-label": "Kmesh on YouTube",
           },
           {
             to: "https://app.slack.com/client/T08PSQ7BQ/C06BU2GB8NL",
             position: "right",
             className: "header-slack-link header-icon",
+            "aria-label": "Kmesh on Slack",
           },
           {
             type: "search",

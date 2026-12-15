@@ -23,11 +23,11 @@ sidebar_position: 1
 
 ## 准备工作
 
-Kmesh 需要在 Kubernetes 集群上运行。目前支持 Kubernetes 1.26+ 版本。我们建议使用 [kind](https://kind.sigs.k8s.io/docs/user/quick-start/) 快速提供 Kubernetes 集群（我们提供了一个[文档](develop-with-kind/)用于使用 kind 开发和部署 Kmesh）。当然，您也可以使用 [minikube](https://minikube.sigs.k8s.io/docs/) 等其他方式创建 Kubernetes 集群。
+Kmesh 需要在 Kubernetes 集群上运行。目前支持 Kubernetes 1.26+ 版本。我们建议使用 [kind](https://kind.sigs.k8s.io/docs/user/quick-start/) 快速提供 Kubernetes 集群（我们提供了一个[文档](./develop-with-kind.md)用于使用 kind 开发和部署 Kmesh）。当然，您也可以使用 [minikube](https://minikube.sigs.k8s.io/docs/) 等其他方式创建 Kubernetes 集群。
 
-目前，Kmesh 使用 [istio](https://istio.io/) 作为其控制平面。在安装 Kmesh 之前，请安装 Istio 控制平面。我们建议安装 istio 环境模式，因为 Kmesh 的 `dual-engine` 模式需要它。详情请参阅 [ambient mode istio](https://istio.io/latest/docs/ops/ambient/getting-started/)。
+目前，Kmesh 使用 [Istio](https://istio.io/) 作为其控制平面。在安装 Kmesh 之前，请安装 Istio 控制平面。我们建议安装 Istio 环境模式，因为 Kmesh 的 `dual-engine` 模式需要它。详情请参阅 [Istio ambient mode](https://istio.io/latest/docs/ambient/getting-started/)。
 
-您可以使用以下命令查看 istio 安装结果：
+您可以使用以下命令查看 Istio 安装结果：
 
 ```shell
 kubectl get po -n istio-system
@@ -41,12 +41,12 @@ ztunnel-4jlvv             1/1     Running   0          18h
 
 ```shell
 kubectl get crd gateways.gateway.networking.k8s.io &> /dev/null || \
-  { kubectl kustomize "github.com/kubernetes-sigs/gateway-api/config/crd/experimental?ref=444631bfe06f3bcca5d0eadf1857eac1d369421d" | kubectl apply -f -; }
+  { kubectl kustomize "github.com/kubernetes-sigs/gateway-api/config/crd/experimental?ref=v1.2.0" | kubectl apply -f -; }
 ```
 
 ### 仅安装 Istiod
 
-按照上述步骤安装环境模式 istio 将安装额外的 istio 组件。
+按照上述步骤安装环境模式 Istio 将安装额外的 Istio 组件。
 
 下面提供仅安装 `istiod` 作为 Kmesh 控制平面的过程。
 
@@ -78,7 +78,7 @@ helm install istiod istio/istiod --namespace istio-system --version 1.24.0 --set
 
 ```shell
 kubectl get crd gateways.gateway.networking.k8s.io &> /dev/null || \
-  { kubectl kustomize "github.com/kubernetes-sigs/gateway-api/config/crd/experimental?ref=444631bfe06f3bcca5d0eadf1857eac1d369421d" | kubectl apply -f -; }
+  { kubectl kustomize "github.com/kubernetes-sigs/gateway-api/config/crd/experimental?ref=v1.2.0" | kubectl apply -f -; }
 ```
 
 ## 安装 Kmesh
@@ -300,5 +300,5 @@ kubectl delete -f samples/sleep/sleep.yaml
 如果您安装了 Gateway API CRD，请移除它们：
 
 ```shell
-kubectl kustomize "github.com/kubernetes-sigs/gateway-api/config/crd/experimental?ref=444631bfe06f3bcca5d0eadf1857eac1d369421d" | kubectl delete -f -
+kubectl kustomize "github.com/kubernetes-sigs/gateway-api/config/crd/experimental?ref=v1.2.0" | kubectl delete -f -
 ```

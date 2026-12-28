@@ -8,7 +8,7 @@ export default function About() {
     <SectionContainer className="aboutContainer">
       <div className={"row"}>
         <div className={"profile"}>
-          <img className={"portrait"} src="img/Kmesh-icon.png"></img>
+          <img className={"portrait"} alt="Kmesh Logo" src="img/Kmesh-icon.png" />
           <div className={"portraitTitle"}>
             <h3 className={"name"}>Kmesh</h3>
             <h3 className={"jobTitle"}>
